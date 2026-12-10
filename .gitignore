@@ -1,0 +1,33 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Machine-specific configuration and credentials
+config.local.json
+.env
+.env.*
+
+# Source data and database exports are downloaded/generated locally
+/data/
+*.sql.gz
+*.dump
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Preserve canonical experiment evidence, omit duplicate local exports
+/results/*
+!/results/data_validation.json
+!/results/database_status.json
+!/results/query_verification.json
+!/results/benchmark_*/
+/results/benchmark_*/*
+!/results/benchmark_*/environment.json
+!/results/benchmark_*/results.json
+!/results/benchmark_*/cleanup.json
