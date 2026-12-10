@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "server_version": "8.0.46",
+  "source_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+  "query_result_counts": {
+    "q1": 743,
+    "q2": 20,
+    "q3": 53,
+    "q4": 50,
+    "q5": 12,
+    "q6": 7
+  },
+  "checks": [
+    "Q1: exact movie list, genre, release-year filter and ordering",
+    "Q2: minimum count, ranking, counts and means checked independently",
+    "Q3: complete user history and deterministic ordering",
+    "Q4: exact latest-50 records and deterministic timestamp ties",
+    "Q5: exact calendar year-month counts and total",
+    "Q6: rating-weighted averages, rating counts and distinct users",
+    "UTC half-open interval boundary sanity check",
+    "MySQL rejects invalid rating, unknown user, and invalid age group"
+  ]
+}

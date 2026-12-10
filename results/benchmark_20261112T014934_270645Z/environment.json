@@ -1,0 +1,236 @@
+{
+  "recorded_utc": "20261112T014934_270645Z",
+  "client_platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.15",
+  "database": {
+    "server_version": "8.0.46",
+    "counts": {
+      "users": 6040,
+      "movies": 3883,
+      "genres": 18,
+      "movie_genres": 6408,
+      "ratings": 1000209
+    },
+    "counts_match_release": true,
+    "size_estimates_bytes": [
+      {
+        "table": "genres",
+        "data": 16384,
+        "indexes": 16384
+      },
+      {
+        "table": "movie_genres",
+        "data": 196608,
+        "indexes": 147456
+      },
+      {
+        "table": "movies",
+        "data": 245760,
+        "indexes": 0
+      },
+      {
+        "table": "ratings",
+        "data": 88752128,
+        "indexes": 25739264
+      },
+      {
+        "table": "users",
+        "data": 180224,
+        "indexes": 0
+      }
+    ],
+    "size_note": "InnoDB allocation/statistics estimates, not exact disk file sizes."
+  },
+  "server_variables": {
+    "innodb_buffer_pool_size": "134217728",
+    "optimizer_switch": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on",
+    "sort_buffer_size": "262144",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "version_compile_machine": "x86_64",
+    "version_compile_os": "Win64"
+  },
+  "initial_indexes": {
+    "users": [
+      {
+        "Table": "users",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "user_id",
+        "Collation": "A",
+        "Cardinality": 6040,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "movies": [
+      {
+        "Table": "movies",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "movie_id",
+        "Collation": "A",
+        "Cardinality": 3883,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "genres": [
+      {
+        "Table": "genres",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "genre_id",
+        "Collation": "A",
+        "Cardinality": 18,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "genres",
+        "Non_unique": 0,
+        "Key_name": "uq_genre_name",
+        "Seq_in_index": 1,
+        "Column_name": "genre_name",
+        "Collation": "A",
+        "Cardinality": 18,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "movie_genres": [
+      {
+        "Table": "movie_genres",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "movie_id",
+        "Collation": "A",
+        "Cardinality": 3883,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "movie_genres",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 2,
+        "Column_name": "genre_id",
+        "Collation": "A",
+        "Cardinality": 6408,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "movie_genres",
+        "Non_unique": 1,
+        "Key_name": "fk_mg_genre",
+        "Seq_in_index": 1,
+        "Column_name": "genre_id",
+        "Collation": "A",
+        "Cardinality": 18,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "ratings": [
+      {
+        "Table": "ratings",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "user_id",
+        "Collation": "A",
+        "Cardinality": 6916,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "ratings",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 2,
+        "Column_name": "movie_id",
+        "Collation": "A",
+        "Cardinality": 827842,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "ratings",
+        "Non_unique": 1,
+        "Key_name": "fk_ratings_movie",
+        "Seq_in_index": 1,
+        "Column_name": "movie_id",
+        "Collation": "A",
+        "Cardinality": 2833,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ]
+  },
+  "timing_method": "perf_counter around normal SELECT plus fetchall; warm-up excluded; EXPLAIN ANALYZE collected separately",
+  "limitations": "Single local environment, warm-cache runs, fixed design order; latency includes client/protocol overhead. No cold-cache or concurrency claims."
+}

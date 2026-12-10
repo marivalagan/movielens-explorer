@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MovieLens Explorer</title><link rel="stylesheet" href="/style.css"><script src="/main.js" defer></script></head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="#overview"><span class="brand-mark">M</span><span>MovieLens<span class="brand-sub">EXPLORER</span></span></a>
+<div class="sidebar-label">WORKSPACE</div>
+<nav aria-label="Main navigation">
+<button class="nav active" data-page="overview"><span class="nav-icon">◈</span> Overview</button>
+<button class="nav" data-page="queries"><span class="nav-icon">⌕</span> Query explorer</button>
+<button class="nav" data-page="experiments"><span class="nav-icon">▥</span> Index experiments</button>
+<button class="nav" data-page="schema"><span class="nav-icon">▦</span> Schema & data</button>
+<button class="nav" data-page="pipeline"><span class="nav-icon">≡</span> Pipeline & validation</button>
+</nav>
+<div class="sidebar-bottom"><span class="eyebrow">DSCI 551 · FALL 2026</span><p>Mrudhun Arivalagan</p><span class="small muted">Historical data. Live MySQL queries.</span></div>
+</aside>
+<div class="shell"><header class="topbar"><span id="breadcrumb">Workspace / Overview</span><div class="top-actions"><span id="connection" class="badge">Connecting…</span><button id="refresh" class="button quiet">Refresh database</button></div></header>
+<main>
+<div id="global-error" class="notice danger" role="alert" hidden></div>
+<section id="page-overview" class="page">
+<div class="heading"><div><span class="eyebrow">MOVIELENS 1M / DATABASE STUDY</span><h1>A million ratings.<br><span class="muted-title">Better questions.</span></h1><p class="lead">Find well-rated films with meaningful rating counts.<br>See how relational design and indexes shape the answers.</p></div><div class="hero-stamp"><span>1M</span><small>RATINGS DATASET</small><div>2000 — 2003</div></div></div>
+<div id="stats" class="stats"><div class="stat"><span>Connecting to your database…</span></div></div>
+<div class="section-title"><h2>Start with a question</h2><span class="muted">Live results from your local MySQL database</span></div>
+<div class="question-grid">
+<button class="question-card" data-query="q2"><span class="card-tag">RANKINGS</span><h3>Which films deserve<br>a closer look?</h3><p>Rank a genre by average rating, with a minimum number of ratings.</p><span class="card-footer">Explore top movies <span>Q2</span></span></button>
+<button class="question-card" data-query="q3"><span class="card-tag">USER HISTORY</span><h3>What has this<br>viewer rated?</h3><p>Follow a user’s rating history, from the most recent records back.</p><span class="card-footer">Explore a user <span>Q3</span></span></button>
+<button class="question-card blue" data-page="experiments"><span class="card-tag">PHYSICAL DESIGN</span><h3>Same question.<br>Different execution.</h3><p>Compare baseline and indexed plans using your saved measurements.</p><span class="card-footer">Inspect experiments <span>LAB</span></span></button>
+</div>
+<div class="overview-bottom"><div class="panel"><span class="eyebrow">THE SYSTEM</span><h3>Python interface. MySQL engine.</h3><p>Five relational tables connect users, movies, genres and ratings. Each query uses the original project SQL and bound parameters.</p><button class="button secondary" data-page="schema">Inspect the schema</button></div><div class="panel"><span class="eyebrow">DATA CONTEXT</span><h3>Historical preferences, carefully scoped.</h3><p>MovieLens 1M is a historical dataset from GroupLens. Rankings describe these ratings, not today’s audience or a personalized prediction.</p><div id="overview-health" class="small muted">Waiting for database status.</div></div></div>
+</section>
+<section id="page-queries" class="page" hidden>
+<div class="page-heading"><div><span class="eyebrow">LIVE MYSQL WORKLOAD</span><h1>Query explorer</h1><p class="lead">Choose a question, set its criteria, and inspect the answer.</p></div><span class="badge green">Database-backed results</span></div>
+<div class="query-layout"><aside class="panel query-menu"><h2>Six questions</h2><div id="query-list"></div></aside><div class="query-workspace">
+<div class="panel"><span id="query-code" class="eyebrow">Q2 / RANKINGS</span><h2 id="query-title"></h2><p id="query-description" class="muted"></p><form id="query-form"><div id="query-fields" class="form-grid"></div><div class="form-bottom"><span id="query-hint" class="small muted"></span><button id="run-query" class="button primary" type="submit">Run query</button></div></form></div>
+<div id="query-error" class="notice danger" role="alert" hidden></div>
+<div class="panel result-panel"><div class="section-title"><div><h2>Results</h2><div id="result-meta" class="small muted" aria-live="polite">Run a query to retrieve records from MySQL.</div></div><button id="export-csv" class="button secondary" disabled>Export CSV</button></div><div id="result-empty" class="empty"><span class="empty-icon">⌕</span><h3>Your next answer starts here.</h3><p>Set the criteria above and select Run query.</p></div><div id="result-table" class="table-wrap"></div><div id="pagination" class="pagination" hidden><button id="prev-page" class="button quiet">Previous</button><span id="page-meta" class="small"></span><button id="next-page" class="button quiet">Next</button></div><p id="result-note" class="small muted"></p></div>
+<details class="panel sql-panel"><summary>SQL & bound parameters <span>Inspect the query</span></summary><pre id="query-sql"></pre><h3 class="small">Parameters</h3><pre id="query-params">Run the query to see the executed parameters.</pre></details>
+</div></div></section>
+<section id="page-experiments" class="page" hidden>
+<div class="page-heading"><div><span class="eyebrow">PHYSICAL DESIGN / MEASURED EVIDENCE</span><h1>Index experiments</h1><p class="lead">Compare the same answer under different index designs.</p></div><span class="badge amber">Saved experiment records</span></div>
+<div class="notice">These results are read from your <strong>results</strong> folder. They are historical measurements, not a live benchmark or a description of indexes currently installed.</div>
+<div class="panel experiment-picker"><label for="experiment-select">Experiment & run</label><select id="experiment-select"></select><button id="reload-experiments" class="button secondary">Reload saved runs</button></div>
+<div id="experiment-empty" class="empty" hidden><h3>No saved benchmark records found.</h3><p>Run this in a separate terminal, then reload this page:</p><pre>.\.venv\Scripts\python.exe run.py benchmark --query q4</pre></div>
+<div id="experiment-content" hidden><div id="experiment-badges" class="badge-row"></div><div class="panel"><div class="section-title"><h2>Median query time</h2><span class="small muted">Normal SELECT + result retrieval · milliseconds</span></div><div id="timing-table" class="table-wrap"></div></div>
+<div class="panel experiment-insight"><span class="eyebrow">READ THE PLAN</span><h3 id="experiment-headline"></h3><p id="experiment-explanation"></p></div>
+<div class="section-title"><h2>Execution plans, side by side</h2><label class="inline-label">Compare with <select id="candidate-select"></select></label></div>
+<div class="plan-grid"><div class="panel"><span class="eyebrow">BASELINE</span><h3>Before the added index</h3><pre id="baseline-plan" class="plan"></pre></div><div class="panel"><span class="eyebrow">CANDIDATE DESIGN</span><h3 id="candidate-title"></h3><pre id="candidate-plan" class="plan"></pre></div></div>
+<details class="panel"><summary>Query, parameters & measurement details</summary><pre id="experiment-sql"></pre><pre id="experiment-params"></pre><div id="raw-timings" class="table-wrap"></div><p class="small muted">Warm-up precedes measured runs. Designs run in a fixed order on one local machine. EXPLAIN ANALYZE includes instrumentation and is separate from normal-query timings. Optimizer cost is not milliseconds. Matching hashes establish equivalence for these recorded results.</p></details></div>
+</section>
+<section id="page-schema" class="page" hidden><div class="page-heading"><div><span class="eyebrow">RELATIONAL DESIGN</span><h1>Schema & data</h1><p class="lead">Five tables. Two many-to-many relationships.</p></div></div><div class="notice">Users and movies connect through <strong>ratings</strong>. Movies and genres connect through <strong>movie_genres</strong>. Composite primary keys prevent duplicate pairs; foreign keys protect references.</div><div id="schema-cards" class="schema-grid"></div><div class="panel"><div class="section-title"><h2>Representative records</h2><label class="inline-label">Table <select id="sample-table"></select></label></div><p class="small muted">Up to eight rows, fetched live from MySQL in primary-key order.</p><div id="sample-results" class="table-wrap"></div></div><details class="panel"><summary>Full schema SQL</summary><pre id="schema-sql"></pre></details></section>
+<section id="page-pipeline" class="page" hidden><div class="page-heading"><div><span class="eyebrow">REPRODUCIBILITY & INTEGRITY</span><h1>From source to database</h1><p class="lead">A reproducible import with independent answer checks.</p></div></div><div class="pipeline-grid">
+<div class="panel"><span class="eyebrow">ACQUIRE</span><h3>Original GroupLens archive</h3><p>MovieLens 1M, read as Latin-1 text with double-colon-delimited fields. The original source stays outside the shared code package.</p><code>data/ml-1m.zip</code></div>
+<div class="panel"><span class="eyebrow">TRANSFORM</span><h3>Turn source fields into relationships</h3><p>Extract numeric release years. Split genre lists into unique memberships. Convert epoch seconds into UTC timestamps.</p><code>movielens/dataset.py</code></div>
+<div class="panel"><span class="eyebrow">LOAD</span><h3>Respect dependencies</h3><p>Validate the archive, then load users, movies and genres before memberships and ratings. Data inserts commit together; schema DDL is separate.</p><code>movielens/db.py</code></div>
+<div class="panel"><span class="eyebrow">VERIFY</span><h3>Check answers independently</h3><p>Compare six query results with calculations from the source. Check ordering, aggregates, UTC boundaries, and rejection of invalid records.</p><code>movielens/verify.py</code></div></div>
+<div class="section-title"><h2>Saved validation evidence</h2><button id="reload-reports" class="button secondary">Reload reports</button></div><p class="small muted">These are saved reports. Refreshing this page reads them; it does not rerun verification.</p><div id="reports"></div><div class="panel"><h3>Reproduce from your terminal</h3><pre>.\.venv\Scripts\python.exe run.py fetch
+.\.venv\Scripts\python.exe run.py status
+.\.venv\Scripts\python.exe run.py verify</pre><p class="small muted">After the database is loaded, the browser interface runs SELECT queries and reads saved experiment files; use the command-line loader when setting up a new database.</p></div></section>
+<footer>MovieLens Explorer <span>DSCI 551 · MySQL · Historical MovieLens 1M data</span></footer>
+</main></div>
+</body></html>

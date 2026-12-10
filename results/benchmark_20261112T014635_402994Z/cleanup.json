@@ -1,0 +1,41 @@
+{
+  "baseline_restored": true,
+  "indexes": {
+    "users": {
+      "PRIMARY": [
+        "user_id"
+      ]
+    },
+    "movies": {
+      "PRIMARY": [
+        "movie_id"
+      ]
+    },
+    "genres": {
+      "PRIMARY": [
+        "genre_id"
+      ],
+      "uq_genre_name": [
+        "genre_name"
+      ]
+    },
+    "movie_genres": {
+      "PRIMARY": [
+        "movie_id",
+        "genre_id"
+      ],
+      "fk_mg_genre": [
+        "genre_id"
+      ]
+    },
+    "ratings": {
+      "PRIMARY": [
+        "user_id",
+        "movie_id"
+      ],
+      "fk_ratings_movie": [
+        "movie_id"
+      ]
+    }
+  }
+}

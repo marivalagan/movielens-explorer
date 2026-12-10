@@ -1,0 +1,40 @@
+{
+  "server_version": "8.0.46",
+  "counts": {
+    "users": 6040,
+    "movies": 3883,
+    "genres": 18,
+    "movie_genres": 6408,
+    "ratings": 1000209
+  },
+  "counts_match_release": true,
+  "size_estimates_bytes": [
+    {
+      "table": "genres",
+      "data": 16384,
+      "indexes": 16384
+    },
+    {
+      "table": "movie_genres",
+      "data": 196608,
+      "indexes": 147456
+    },
+    {
+      "table": "movies",
+      "data": 245760,
+      "indexes": 0
+    },
+    {
+      "table": "ratings",
+      "data": 88752128,
+      "indexes": 25739264
+    },
+    {
+      "table": "users",
+      "data": 180224,
+      "indexes": 0
+    }
+  ],
+  "size_note": "InnoDB allocation/statistics estimates, not exact disk file sizes.",
+  "source_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20"
+}
