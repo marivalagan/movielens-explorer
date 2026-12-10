@@ -144,4 +144,4 @@ F. Maxwell Harper and Joseph A. Konstan. 2015. **The MovieLens Datasets: History
 
 ## Final submission
 
-This repository contains code and reproducibility materials. It does not replace the separate final report. The course guidelines, section 12(J), require uploading relevant code and reproducibility materials to a Google Drive folder and including a shareable Google Drive link in the report. A GitHub repository may accompany that submission. The final report should present the motivation, data, ER model, workload SQL, physical-design choices, measured plans/results, findings and limitations.
+This repository contains the project code, documentation, and reproducibility materials. The final report includes a clickable link to this public repository.
